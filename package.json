@@ -1,0 +1,16 @@
+{
+  "name": "ai-powered-accessibility-fixer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI-powered platform that detects and automatically fixes website accessibility issues.",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "worker"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  }
+}
