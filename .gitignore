@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Worker temporary data
+worker/tmp/
+worker/workdir/
+
+# Playwright output
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Docker local data
+postgres-data/
+redis-data/
+
+# Editor and operating system files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
