@@ -1,16 +1,19 @@
-import { NavLink, Link, Outlet, Route, Routes } from 'react-router'
 
-// Style for navigation links. NavLink tells us whether it is the current page.
+import { NavLink, Link, Outlet, Route, Routes } from "react-router";
+
+import Issues from "./pages/Issues";
+import FixDetails from "./pages/FixDetails";
+import DiffViewer from "./pages/DiffViewer";
+
 function navLinkClass({ isActive }) {
   return [
-    'rounded-md px-3 py-2 text-sm font-medium',
+    "rounded-md px-3 py-2 text-sm font-medium",
     isActive
-      ? 'bg-brand-100 text-brand-800'
-      : 'text-slate-700 hover:bg-slate-100',
-  ].join(' ')
+      ? "bg-brand-100 text-brand-800"
+      : "text-slate-700 hover:bg-slate-100",
+  ].join(" ");
 }
 
-// Shared layout: skip link + header + navigation + page content (Outlet).
 function Layout() {
   return (
     <>
@@ -26,6 +29,7 @@ function Layout() {
           <Link to="/" className="text-lg font-bold text-brand-700">
             A11y Fixer
           </Link>
+
           <nav aria-label="Main">
             <ul className="flex flex-wrap items-center gap-1">
               <li>
@@ -33,16 +37,25 @@ function Layout() {
                   Home
                 </NavLink>
               </li>
+
               <li>
                 <NavLink to="/repositories" className={navLinkClass}>
                   Repositories
                 </NavLink>
               </li>
+
               <li>
                 <NavLink to="/dashboard" className={navLinkClass}>
                   Dashboard
                 </NavLink>
               </li>
+
+              <li>
+                <NavLink to="/issues" className={navLinkClass}>
+                  Issues
+                </NavLink>
+              </li>
+
               <li>
                 <NavLink to="/login" className={navLinkClass}>
                   Login
@@ -61,10 +74,9 @@ function Layout() {
         <Outlet />
       </main>
     </>
-  )
+  );
 }
 
-// TEMPORARY placeholder page. Replaced by real files in Phase 2.
 function Placeholder({ title }) {
   return (
     <section>
@@ -73,16 +85,20 @@ function Placeholder({ title }) {
         This page is a placeholder and will be built in Phase 2.
       </p>
     </section>
-  )
+  );
 }
 
 function NotFound() {
   return (
     <section>
-      <h1 className="text-2xl font-bold text-slate-900">Page not found</h1>
+      <h1 className="text-2xl font-bold text-slate-900">
+        Page not found
+      </h1>
+
       <p className="mt-2 text-slate-700">
         The page you are looking for does not exist.
       </p>
+
       <Link
         to="/"
         className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
@@ -90,7 +106,7 @@ function NotFound() {
         Go to the home page
       </Link>
     </section>
-  )
+  );
 }
 
 export default function App() {
@@ -98,14 +114,37 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Placeholder title="Home" />} />
+
         <Route path="login" element={<Placeholder title="Login" />} />
+
         <Route
           path="repositories"
           element={<Placeholder title="Repositories" />}
         />
-        <Route path="dashboard" element={<Placeholder title="Dashboard" />} />
+
+        <Route
+          path="dashboard"
+          element={<Placeholder title="Dashboard" />}
+        />
+
+        {/* Issues page */}
+        <Route path="issues" element={<Issues />} />
+
+        {/* Fix details page */}
+        <Route path="issues/:issueId" element={<FixDetails />} />
+
+        {/* Explicit fix URL */}
+        <Route path="issues/:issueId/fix" element={<FixDetails />} />
+
+        {/* Diff viewer page */}
+        <Route
+          path="issues/:issueId/diff"
+          element={<DiffViewer />}
+        />
+
+        {/* Not found */}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-  )
+  );
 }

@@ -50,3 +50,241 @@
     }
   }
 }
+
+/* =====================================
+   ISSUES PAGE STYLING
+===================================== */
+
+.issues-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+/* Page Heading */
+
+.issues-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.issues-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.issues-header p {
+  color: #64748b;
+}
+
+/* Repository Information */
+
+.repository-info {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.repository-info h3 {
+  margin-top: 7px;
+  font-size: 16px;
+}
+
+.repository-status {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* Summary Cards */
+
+.issue-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.summary-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+.high-card h2 {
+  color: #dc2626;
+}
+
+.medium-card h2 {
+  color: #d97706;
+}
+
+.low-card h2 {
+  color: #16a34a;
+}
+
+/* Issues Section */
+
+.issues-section {
+  margin-top: 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+}
+
+.section-heading span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Individual Issue Cards */
+
+.issue-card {
+  background: white;
+  padding: 23px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.issue-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.issue-card-header h3 {
+  font-size: 17px;
+}
+
+.issue-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+/* Severity Badges */
+
+.severity-badge {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.severity-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.severity-medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.severity-low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* File and Line Information */
+
+.issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* View Fix Button */
+
+.view-fix-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-fix-btn:hover {
+  background: #4338ca;
+}
+
+/* Selected Issue */
+
+.selected-issue {
+  margin-top: 20px;
+  background: white;
+  border: 1px solid #4f46e5;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .issues-page {
+    padding: 18px;
+  }
+
+  .issue-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .repository-info {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .issue-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .issue-card-header {
+    align-items: flex-start;
+  }
+}
