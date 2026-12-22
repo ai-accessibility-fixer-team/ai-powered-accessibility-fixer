@@ -1,9 +1,12 @@
-
-import { NavLink, Link, Outlet, Route, Routes } from "react-router";
+import { NavLink, Link, Outlet, Route, Routes, useNavigate } from "react-router";
 
 import Issues from "./pages/Issues";
 import FixDetails from "./pages/FixDetails";
 import DiffViewer from "./pages/DiffViewer";
+
+import LoginPage from "./pages/LoginPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import RepositoriesPage from "./pages/RepositoriesPage.jsx";
 
 function navLinkClass({ isActive }) {
   return [
@@ -88,6 +91,14 @@ function Placeholder({ title }) {
   );
 }
 
+function LoginRoute() {
+  const navigate = useNavigate();
+
+  return (
+    <LoginPage onLogin={() => navigate("/dashboard")} />
+  );
+}
+
 function NotFound() {
   return (
     <section>
@@ -115,34 +126,35 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Placeholder title="Home" />} />
 
-        <Route path="login" element={<Placeholder title="Login" />} />
+        <Route path="login" element={<LoginRoute />} />
 
         <Route
           path="repositories"
-          element={<Placeholder title="Repositories" />}
+          element={<RepositoriesPage />}
         />
 
         <Route
           path="dashboard"
-          element={<Placeholder title="Dashboard" />}
+          element={<DashboardPage />}
         />
 
-        {/* Issues page */}
         <Route path="issues" element={<Issues />} />
 
-        {/* Fix details page */}
-        <Route path="issues/:issueId" element={<FixDetails />} />
+        <Route
+          path="issues/:issueId"
+          element={<FixDetails />}
+        />
 
-        {/* Explicit fix URL */}
-        <Route path="issues/:issueId/fix" element={<FixDetails />} />
+        <Route
+          path="issues/:issueId/fix"
+          element={<FixDetails />}
+        />
 
-        {/* Diff viewer page */}
         <Route
           path="issues/:issueId/diff"
           element={<DiffViewer />}
         />
 
-        {/* Not found */}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
