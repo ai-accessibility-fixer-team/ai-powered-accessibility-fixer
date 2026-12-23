@@ -3,14 +3,11 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 function Issues() {
-
-  // Sample repository information
   const repository = {
     name: "accessibility-project",
-    owner: "my-github-account"
+    owner: "my-github-account",
   };
 
-  // Sample accessibility issues
   const [issues] = useState([
     {
       id: 1,
@@ -19,7 +16,7 @@ function Issues() {
         "An image element does not contain an alt attribute. Screen readers cannot describe this image to visually impaired users.",
       severity: "High",
       file: "src/App.jsx",
-      line: 25
+      line: 25,
     },
     {
       id: 2,
@@ -28,7 +25,7 @@ function Issues() {
         "An input field does not have an associated label. Users relying on assistive technologies may not understand its purpose.",
       severity: "Medium",
       file: "src/components/Login.jsx",
-      line: 42
+      line: 42,
     },
     {
       id: 3,
@@ -37,7 +34,7 @@ function Issues() {
         "A clickable element does not have an appropriate keyboard interaction.",
       severity: "High",
       file: "src/components/Navbar.jsx",
-      line: 18
+      line: 18,
     },
     {
       id: 4,
@@ -46,14 +43,12 @@ function Issues() {
         "An anchor element does not contain accessible text.",
       severity: "Low",
       file: "src/components/Footer.jsx",
-      line: 56
-    }
+      line: 56,
+    },
   ]);
 
-  // Calculate total issues
   const totalIssues = issues.length;
 
-  // Count issues by severity
   const highIssues = issues.filter(
     (issue) => issue.severity === "High"
   ).length;
@@ -66,162 +61,160 @@ function Issues() {
     (issue) => issue.severity === "Low"
   ).length;
 
-  // Severity badge styling
-  const getSeverityClass = (severity) => {
-    switch (severity) {
-      case "High":
-        return "severity-high";
-
-      case "Medium":
-        return "severity-medium";
-
-      case "Low":
-        return "severity-low";
-
-      default:
-        return "";
-    }
+  const severityStyles = {
+    High: "bg-red-100 text-red-700",
+    Medium: "bg-amber-100 text-amber-700",
+    Low: "bg-green-100 text-green-700",
   };
 
-  // View Fix button action
-  const handleViewFix = (issue) => {
-    setSelectedIssue(issue);
-
-    alert(
-      `Selected issue: ${issue.title}\nFile: ${issue.file}\nLine: ${issue.line}`
-    );
-  };
+  const summaryCards = [
+    {
+      title: "Total Issues",
+      count: totalIssues,
+      style: "border-blue-500",
+    },
+    {
+      title: "High Severity",
+      count: highIssues,
+      style: "border-red-500",
+    },
+    {
+      title: "Medium Severity",
+      count: mediumIssues,
+      style: "border-amber-500",
+    },
+    {
+      title: "Low Severity",
+      count: lowIssues,
+      style: "border-green-500",
+    },
+  ];
 
   return (
-    <div className="issues-page">
+    <div className="w-full min-w-0 space-y-6">
 
       {/* Page Heading */}
+      <div>
+        <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">
+          Accessibility Issues
+        </h1>
 
-      <div className="issues-header">
-
-        <div>
-          <h1>Accessibility Issues</h1>
-
-          <p>
-            Review accessibility problems detected in your repository.
-          </p>
-        </div>
-
+        <p className="mt-2 text-sm text-slate-500">
+          Review accessibility problems detected in your repository.
+        </p>
       </div>
 
-
       {/* Repository Information */}
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
 
-      <div className="repository-info">
+        <div className="min-w-0">
+          <span className="text-sm text-slate-500">
+            Repository
+          </span>
 
-        <div>
-          <span className="info-label">Repository</span>
-
-          <h3>
+          <h3 className="mt-1 break-all text-lg font-semibold text-slate-800">
             {repository.owner}/{repository.name}
           </h3>
         </div>
 
-        <span className="repository-status">
+        <span className="w-fit rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
           Scan Completed
         </span>
 
       </div>
 
+      {/* Issue Summary */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-      {/* Total Issues and Severity Summary */}
+        {summaryCards.map((card) => (
+          <div
+            key={card.title}
+            className={`rounded-xl border border-slate-200 border-l-4 ${card.style} bg-white p-5 shadow-sm`}
+          >
+            <p className="text-sm font-medium text-slate-500">
+              {card.title}
+            </p>
 
-      <div className="issue-summary">
-
-        <div className="summary-card total-card">
-          <span>Total Issues</span>
-          <h2>{totalIssues}</h2>
-        </div>
-
-        <div className="summary-card high-card">
-          <span>High Severity</span>
-          <h2>{highIssues}</h2>
-        </div>
-
-        <div className="summary-card medium-card">
-          <span>Medium Severity</span>
-          <h2>{mediumIssues}</h2>
-        </div>
-
-        <div className="summary-card low-card">
-          <span>Low Severity</span>
-          <h2>{lowIssues}</h2>
-        </div>
+            <h2 className="mt-2 text-3xl font-bold text-slate-800">
+              {card.count}
+            </h2>
+          </div>
+        ))}
 
       </div>
 
+      {/* Detected Issues */}
+      <section className="space-y-4">
 
-      {/* Detected Issues List */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
-      <div className="issues-section">
+          <h2 className="text-xl font-bold text-slate-800">
+            Detected Issues
+          </h2>
 
-        <div className="section-heading">
-
-          <h2>Detected Issues</h2>
-
-          <span>{totalIssues} issues found</span>
+          <span className="text-sm text-slate-500">
+            {totalIssues} issues found
+          </span>
 
         </div>
 
-
         {issues.map((issue) => (
 
-          <div className="issue-card" key={issue.id}>
+          <article
+            key={issue.id}
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+          >
 
-            <div className="issue-card-header">
+            {/* Issue Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
 
-              <h3>{issue.title}</h3>
+              <h3 className="text-lg font-semibold text-slate-800">
+                {issue.title}
+              </h3>
 
               <span
-                className={`severity-badge ${getSeverityClass(
-                  issue.severity
-                )}`}
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${severityStyles[issue.severity]}`}
               >
                 {issue.severity}
               </span>
 
             </div>
 
-
-            <p className="issue-description">
+            {/* Description */}
+            <p className="mt-3 text-sm leading-6 text-slate-600">
               {issue.description}
             </p>
 
+            {/* File Information */}
+            <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm text-slate-500 sm:flex-row sm:gap-6">
 
-            {/* File and Line Information */}
-
-            <div className="issue-meta">
-
-              <span>
-                <strong>File:</strong> {issue.file}
+              <span className="break-all">
+                <strong className="text-slate-700">File:</strong>{" "}
+                {issue.file}
               </span>
 
               <span>
-                <strong>Line:</strong> {issue.line}
+                <strong className="text-slate-700">Line:</strong>{" "}
+                {issue.line}
               </span>
 
             </div>
 
+            {/* View Fix */}
+            <div className="mt-4">
+              <Link
+                to={`/issues/${issue.id}/fix`}
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                View Fix →
+              </Link>
+            </div>
 
-            {/* View Fix Button */}
-
-           <Link 
-           to={`/issues/${issue.id}/fix`}
-           className="view-fix-btn inline-block"
-           >
-            View Fix →
-            </Link>
-
-          </div>
+          </article>
 
         ))}
 
-      </div>
+      </section>
 
     </div>
   );

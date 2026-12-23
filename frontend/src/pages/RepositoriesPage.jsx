@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { repos } from '../data/mockRepos.js'
+import './RepositoriesPage.css'
 
 const languageColors = {
   JavaScript: '#f1e05a',

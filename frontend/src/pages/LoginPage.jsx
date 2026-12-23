@@ -1,3 +1,4 @@
+import './LoginPage.css'
 export function Logo({ size = 64 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">

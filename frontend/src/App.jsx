@@ -7,6 +7,7 @@ import DiffViewer from "./pages/DiffViewer";
 import LoginPage from "./pages/LoginPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import RepositoriesPage from "./pages/RepositoriesPage.jsx";
+import PullRequest from "./pages/PullRequest.jsx";
 
 function navLinkClass({ isActive }) {
   return [
@@ -154,6 +155,10 @@ export default function App() {
           path="issues/:issueId/diff"
           element={<DiffViewer />}
         />
+        <Route 
+          path="pull-request"
+          element={<PullRequest />}
+        /> 
 
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -1,5 +1,6 @@
 import { repos } from '../data/mockRepos.js'
 import { stats } from '../data/mockStats.js'
+import './Dashboard.css'
 
 export default function DashboardPage() {
   const { totalScans, fixedIssues, pendingIssues, accessibilityScore } = stats

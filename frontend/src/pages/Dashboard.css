@@ -1,0 +1,113 @@
+
+/* Dashboard Main Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Dashboard Heading */
+.container h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+/* Statistics Grid */
+.container .stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+/* Common Card Design */
+.container .card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Statistics Labels */
+.container .stats dt {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* Statistics Values */
+.container .stats dd {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Dashboard Panels */
+.container .panel {
+  margin-bottom: 22px;
+}
+
+.container .panel h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+/* Accessibility Score */
+.container .score {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 15px;
+}
+
+.container .score span {
+  font-size: 18px;
+  color: #64748b;
+}
+
+/* Progress Bars */
+.container progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: #2563eb;
+  margin: 12px 0;
+}
+
+/* Panel Description */
+.container .panel p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .container .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    padding: 16px;
+  }
+
+  .container .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container .stats {
+    grid-template-columns: 1fr;
+  }
+}
